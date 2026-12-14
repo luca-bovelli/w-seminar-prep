@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f2ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
+<title>Nohr Prep</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f4f2ed;
+  --bar:rgba(244,242,237,.86);
+  --surface:#fffdf9;
+  --sunk:#efece6;
+  --ink:#1c1b19;
+  --ink-2:#55524c;
+  --ink-3:#736f68;
+  --line:#e3dfd6;
+  --line-2:#d6d1c6;
+  --accent:#2c5a72;
+  --accent-ink:#ffffff;
+  --chip:#e6edf0;
+  --chip-ink:#23475a;
+  --shadow:0 1px 2px rgba(40,34,24,.04),0 8px 24px -12px rgba(40,34,24,.14);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --gutter:20px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#121211;
+    --bar:rgba(18,18,17,.84);
+    --surface:#1a1918;
+    --sunk:#222120;
+    --ink:#ece9e3;
+    --ink-2:#aba69d;
+    --ink-3:#8a857d;
+    --line:#2a2826;
+    --line-2:#383532;
+    --accent:#8fbbd0;
+    --accent-ink:#0f1a20;
+    --chip:#1d272c;
+    --chip-ink:#b7d3e0;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px -14px rgba(0,0,0,.6);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#121211;
+  --bar:rgba(18,18,17,.84);
+  --surface:#1a1918;
+  --sunk:#222120;
+  --ink:#ece9e3;
+  --ink-2:#aba69d;
+  --ink-3:#8a857d;
+  --line:#2a2826;
+  --line-2:#383532;
+  --accent:#8fbbd0;
+  --accent-ink:#0f1a20;
+  --chip:#1d272c;
+  --chip-ink:#b7d3e0;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px -14px rgba(0,0,0,.6);
+}
+@media (min-width:640px){:root{--gutter:32px}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:16px/1.55 var(--sans);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding:0 max(var(--gutter),env(safe-area-inset-right)) max(56px,env(safe-area-inset-bottom)) max(var(--gutter),env(safe-area-inset-left));
+}
+button{font:inherit;color:inherit;background:none;border:0;margin:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;text-align:inherit}
+button:focus{outline:none}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:10px}
+svg{display:block}
+
+.wrap{max-width:680px;margin:0 auto}
+
+/* ── header ───────────────────────── */
+.head{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:16px;
+  padding:max(28px,calc(env(safe-area-inset-top) + 16px)) 0 18px;
+}
+.title{margin:0;font:500 25px/1.15 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+.sub{margin:6px 0 0;font-size:13px;color:var(--ink-3);letter-spacing:.01em}
+.theme{
+  flex:none;width:40px;height:40px;margin:-4px -8px 0 0;border-radius:50%;
+  display:grid;place-items:center;color:var(--ink-3);transition:color .2s,background .2s;
+}
+.theme:hover{color:var(--ink);background:var(--sunk)}
+.theme svg{width:19px;height:19px}
+
+/* ── sticky bar ───────────────────── */
+.bar{
+  position:-webkit-sticky;position:sticky;top:0;z-index:5;
+  margin:0 calc(-1 * var(--gutter));padding:0 var(--gutter);
+  background:var(--bar);
+  -webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);
+}
+.bar-in{max-width:680px;margin:0 auto;position:relative}
+.bar-in::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line)}
+.prog{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--accent);z-index:1;border-radius:2px;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+
+.tabs{
+  display:flex;gap:22px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;
+  margin:0 calc(-1 * var(--gutter));padding:6px var(--gutter) 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--gutter),#000 calc(100% - var(--gutter)),transparent 100%);
+          mask-image:linear-gradient(90deg,transparent 0,#000 var(--gutter),#000 calc(100% - var(--gutter)),transparent 100%);
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  position:relative;flex:none;white-space:nowrap;
+  padding:12px 0 13px;font-size:15px;font-weight:500;color:var(--ink-3);
+  transition:color .2s;
+}
+.tab:hover{color:var(--ink-2)}
+.tab[aria-selected="true"]{color:var(--ink)}
+.tab[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;border-radius:2px;background:var(--ink)}
+.tab .n{margin-left:5px;font-size:11.5px;font-weight:500;color:var(--ink-3);font-variant-numeric:tabular-nums;opacity:.8}
+.tab.full .n{color:var(--accent);opacity:1}
+
+.ctrl{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 12px}
+.seg{display:inline-flex;padding:3px;border-radius:11px;background:var(--sunk);box-shadow:inset 0 0 0 1px var(--line)}
+.seg button{
+  min-width:60px;height:32px;padding:0 12px;border-radius:8px;text-align:center;
+  font-size:13.5px;font-weight:500;color:var(--ink-3);transition:color .2s,background .2s,box-shadow .2s;
+  font-variant-numeric:tabular-nums;
+}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08),0 0 0 1px var(--line)}
+.hide{
+  display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 2px 0 8px;
+  font-size:13.5px;font-weight:500;color:var(--ink-3);transition:color .2s;
+}
+.hide:hover{color:var(--ink-2)}
+.hide .box{
+  width:18px;height:18px;border-radius:6px;box-shadow:inset 0 0 0 1.5px var(--line-2);
+  display:grid;place-items:center;transition:background .2s,box-shadow .2s;
+}
+.hide .box svg{width:12px;height:12px;opacity:0;color:var(--accent-ink);transition:opacity .15s}
+.hide[aria-pressed="true"]{color:var(--ink)}
+.hide[aria-pressed="true"] .box{background:var(--accent);box-shadow:none}
+.hide[aria-pressed="true"] .box svg{opacity:1}
+.count{margin-left:2px;font-variant-numeric:tabular-nums;color:var(--ink-3);font-weight:400}
+
+/* ── list ─────────────────────────── */
+.list{list-style:none;margin:0;padding:18px 0 0;display:flex;flex-direction:column;gap:10px}
+.card{
+  background:var(--surface);border-radius:16px;
+  box-shadow:0 0 0 1px var(--line);
+  transition:box-shadow .3s ease;
+}
+.card.open{box-shadow:0 0 0 1px var(--line-2),var(--shadow)}
+
+.q{
+  width:100%;display:grid;grid-template-columns:28px 1fr 20px;gap:4px 12px;align-items:start;
+  padding:18px 18px 18px 16px;border-radius:16px;
+}
+.q:focus-visible{outline-offset:-2px;border-radius:16px}
+.idx{
+  font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--ink-3);
+  font-variant-numeric:tabular-nums;text-align:right;line-height:18px;
+}
+.done-dot{display:none;width:18px;height:18px;margin:0 0 0 auto;border-radius:50%;background:var(--accent);color:var(--accent-ink);place-items:center}
+.done-dot svg{width:12px;height:12px}
+.card.known .idx .num{display:none}
+.card.known .done-dot{display:grid}
+.qt{min-width:0}
+.meta{display:flex;align-items:center;gap:8px;height:18px;margin-bottom:5px;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.meta:empty{display:none}
+.sig{display:inline-flex;align-items:flex-end;gap:2px;height:10px}
+.sig i{display:block;width:3px;border-radius:1px;background:var(--line-2)}
+.sig i:nth-child(1){height:4px}.sig i:nth-child(2){height:6px}.sig i:nth-child(3){height:8px}.sig i:nth-child(4){height:10px}
+.sig i.on{background:var(--ink-3)}
+.text{display:block;font:400 17.5px/1.5 var(--serif);color:var(--ink);overflow-wrap:break-word;transition:color .3s}
+.card.known .text{color:var(--ink-2)}
+.chev{width:20px;height:20px;margin-top:-1px;color:var(--ink-3);transition:transform .35s cubic-bezier(.2,.7,.2,1),color .2s}
+.card.open .chev{transform:rotate(180deg);color:var(--ink-2)}
+
+.panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s cubic-bezier(.2,.7,.2,1),visibility 0s linear .38s;visibility:hidden}
+.card.open .panel{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .38s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.panel-in{min-height:0;overflow:hidden}
+.body{
+  margin:0 18px 0 56px;padding:2px 0 16px;
+  opacity:0;transform:translateY(-4px);transition:opacity .25s ease,transform .3s ease;
+}
+.card.open .body{opacity:1;transform:none;transition-delay:.06s}
+
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+.terms li{
+  padding:5px 10px 6px;border-radius:8px;background:var(--chip);color:var(--chip-ink);
+  font-size:13.5px;font-weight:500;line-height:1.3;
+}
+.ans{margin:0;font-size:15.5px;line-height:1.62;color:var(--ink);text-wrap:pretty}
+.probe{margin:16px 0 0;padding:2px 0 2px 14px;border-left:2px solid var(--line-2)}
+.probe .pq{margin:0;font:italic 400 15.5px/1.5 var(--serif);color:var(--ink-2)}
+.probe .pa{margin:6px 0 0;font-size:15px;line-height:1.55;color:var(--ink)}
+.probe .pa::before{content:"→ ";color:var(--ink-3)}
+
+.foot{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin:0 18px 0 56px;padding:10px 0 14px;border-top:1px solid var(--line);
+}
+.page{font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.know{
+  display:inline-flex;align-items:center;gap:8px;height:38px;margin-right:-2px;padding:0 14px 0 12px;border-radius:19px;
+  font-size:13.5px;font-weight:600;color:var(--ink-2);
+  box-shadow:inset 0 0 0 1px var(--line-2);transition:background .2s,color .2s,box-shadow .2s;
+}
+.know:hover{color:var(--ink)}
+.know svg{width:15px;height:15px}
+.know[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);box-shadow:none}
+
+.empty{padding:64px 0;text-align:center;color:var(--ink-3);font:italic 17px/1.5 var(--serif)}
+.empty button{display:block;margin:14px auto 0;font:500 14px var(--sans);color:var(--accent);padding:8px 12px}
+
+@media (max-width:420px){
+  .q{grid-template-columns:22px 1fr 18px;gap:4px 11px;padding:16px 14px 16px 12px}
+  .body{margin:0 16px 0 45px}
+  .foot{margin:0 16px 0 45px}
+  .text{font-size:17px}
+  .seg button{min-width:0;padding:0 11px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="head">
+    <div>
+      <h1 class="title" id="title"></h1>
+      <p class="sub" id="sub"></p>
+    </div>
+    <button class="theme" id="theme" type="button" aria-label="Theme"></button>
+  </header>
+</div>
+<div class="bar">
+  <div class="bar-in">
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Categories"></nav>
+    <div class="ctrl">
+      <div class="seg" id="depth" role="group" aria-label="Depth">
+        <button type="button" data-d="5">Top 5</button><button type="button" data-d="10">Top 10</button><button type="button" data-d="0">All</button>
+      </div>
+      <button class="hide" id="hide" type="button" aria-pressed="false"><span class="box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2 5 8.5l4.5-5"/></svg></span>Hide known<span class="count" id="count"></span></button>
+    </div>
+    <div class="prog" id="prog"></div>
+  </div>
+</div>
+<div class="wrap">
+  <ol class="list" id="list"></ol>
+</div>
+
+<script id="data" type="application/json">{"paper":{"title":"One Unmistakable Sign","subtitle":"Reagan’s Brandenburg Gate Speech as a Test of Soviet Reform, and What Followed","author":"Luca Bovelli","examiner":"OStR Nohr"},"categories":[{"id":"thesis","name":"Thesis & Process","short":"Thesis"},{"id":"context","name":"Historical Context","short":"Context"},{"id":"devices","name":"Quotes & Devices","short":"Quotes"},{"id":"theory","name":"Rhetoric & IR Theory","short":"Theory"},{"id":"drafts","name":"Drafts & White House","short":"Drafts"},{"id":"reception","name":"Reception & Verdict","short":"Reception"},{"id":"traps","name":"Traps & Real Questions","short":"Traps"}],"total_questions":104,"questions":[{"id":"q001","category":"thesis","confidence":99,"page":"pp. 3, 14–15, 17","question":"You call Reagan's demand a 'one-sided test.' Why is it one-sided?","key_terms":["one-sided test","compliance meets test","refusal proves nothing","no deadline or condition","East German stability"],"answer":"Tearing down the Wall would have met Reagan's test of reform, whereas refusing could come from either an insincere rival or a sincere socialist reformer trying not to destabilize East Germany. Because Reagan set no deadline or condition tying the missile talks to removal, refusal never disproved Gorbachev's reformism or Reagan's argument.","probe":"So why didn't refusal hurt Reagan? → The closing prediction ('this wall will fall') kept the argument intact regardless.","rank":1},{"id":"q002","category":"devices","confidence":99,"page":"p. 14","question":"Quote: 'East and West do not mistrust each other because we are armed; we are armed because we mistrust each other.' What rhetorical device is this, and what is its effect?","key_terms":["Antimetabole","Inverted word repetition","Conflict rooted in political systems, not weapons"],"answer":"It is an antimetabole—repeating words in inverted grammatical order. Its effect is to shift the cause of Cold War tension away from nuclear weapons themselves onto the underlying political systems and lack of liberty/trust.","probe":"What is the broader umbrella term? -> Chiasmus (antimetabole repeats the exact same words in reverse).","rank":2},{"id":"q003","category":"thesis","confidence":98,"page":"pp. 1, 3, 10","question":"Why did you name your thesis 'One Unmistakable Sign'?","key_terms":["Direct quote (para. 12)","Berlin Wall as visible proof","Standard vs. test"],"answer":"It quotes Reagan's lead-in to the climactic demand ('There is one sign the Soviets can make that would be unmistakable'). It captures the core mechanism of the speech: Reagan sets political and economic freedom as the standard of Soviet reform and turns tearing down the Wall into the single observable test of that standard.","probe":"And what subtitle did you give it—why 'and What Followed'?","rank":3},{"id":"q004","category":"devices","confidence":98,"page":"p. 11","question":"I quote: 'Come here to this gate! Mr. Gorbachev, open this gate! Mr. Gorbachev, tear down this wall!' What devices and formal choices give these commands their force? And what else?","key_terms":["title shift (General Secretary -> Mr.)","three escalating imperatives (tricolon/climax)","parallelism & anaphora ('Mr. Gorbachev')","situational reference ('here', 'this gate', 'this wall')"],"answer":"1) Title shift from formal 'General Secretary Gorbachev' to personal 'Mr. Gorbachev,' turning an interstate dispute into a direct personal demand; 2) Three parallel imperatives escalating in physical scope—presence ('Come here'), passage ('open this gate'), abolition ('tear down this wall'); 3) Situational reference—demonstratives 'here,' 'this gate,' and 'this wall' point directly to the physical setting behind the podium.","probe":"What kind of oratory does urging a specific future action make the speech? -> Deliberative oratory.","rank":4},{"id":"q005","category":"theory","confidence":98,"page":"p. 11","question":"In terms of Aristotle's classical rhetoric, is this speech mainly deliberative or epideictic—and why?","key_terms":["Deliberative oratory (Aristotle bk. 1, chs. 3, 6)","Urges specific future political action","Despite ceremonial 750th-anniversary setting"],"answer":"Although delivered on a ceremonial (epideictic) occasion—Berlin's 750th anniversary—urging a specific future political action ('Come here… open this gate! tear down this wall!' plus arms cuts and cooperation) makes it deliberative oratory under Aristotle's classification.","probe":"Are there epideictic elements too? → Yes, praising Berlin's courage, postwar rebirth, and JFK continuity.","rank":5},{"id":"q006","category":"drafts","confidence":98,"page":"pp. 12, 27–28, 31","question":"In the 1–3 June mark-up (Fig. 1), a reviewer circled 'and' and changed it to 'or' with the note 'Two separate points.' Why is that single-word change so important?","key_terms":["'and' → 'or'","'Two separate points'","System-preserving reform = token gesture on its own, without deception"],"answer":"With 'and,' Soviet steps counted as token gestures only if they both raised false hopes AND strengthened the Soviet system without changing it (requiring deception). Changing 'and' to 'or' ('Two separate points') turns honest system-preserving socialist reform into a failed 'token gesture' all by itself.","rank":6},{"id":"q007","category":"reception","confidence":98,"page":"pp. 15–16","question":"What does George Shultz's 26 June 1987 memo tell us about the diplomatic impact of the speech?","key_terms":["'The Next Six Months with the Soviets'","Covered missiles, human rights, regional issues, cooperation","Zero mention of Berlin, the Wall, or openness"],"answer":"Shultz's strategy memo mapping the next six months of US–Soviet talks covered missiles, human rights, regional conflicts, and bilateral cooperation without mentioning Berlin, the Wall, or openness once—strong evidence that Reagan's demand did not enter the bilateral diplomatic agenda.","rank":7},{"id":"q008","category":"thesis","confidence":97,"page":"p. 3","question":"What two things does your paper add to the existing research on this speech?","key_terms":["Draft-by-draft wording changes","Contemporary Soviet response"],"answer":"Building on Rowland & Jones (rhetorical power/moral clarity), Robinson (White House dispute), and Wilson (comparison with 1988 Moscow diplomacy), the paper adds: (1) a close reading of how wording around the demand changed across the May–June 1987 White House drafts, and (2) an account of how the Soviet side actually responded in contemporary records.","probe":"And what distinction do you draw in your very first paragraph? → Reputation vs. demonstrable influence.","rank":8},{"id":"q009","category":"drafts","confidence":97,"page":"pp. 12, 27","question":"What happened to the Russian word 'glasnost' between the May drafts and the 1 June draft?","key_terms":["21 & 29 May: 'if you seek liberalization -- if you seek glasnost'","1 June: 'glasnost' cut","Judged by Western liberalization alone"],"answer":"The 21, 27, and 29 May drafts paired Reagan's term with Gorbachev's ('if you seek liberalization -- if you seek \"glasnost\"'). On 1 June, 'glasnost' was deleted, leaving only 'if you seek liberalization:' so Moscow was judged strictly by Western liberalization rather than socialist openness.","rank":9},{"id":"q010","category":"thesis","confidence":96,"page":"p. 4","question":"What is the structure of the speech itself? Just name the main parts in order.","key_terms":["Wall opening","Pivot from lament","Postwar history","Questioning Soviet reform","Return to Wall / demand","Arms & cooperation","Closing prediction"],"answer":"1) Opening with the Wall dividing Berlin and Europe (paras. 1–5); 2) Turning away from lament ('Yet I do not come here to lament') to postwar history as evidence for freedom (5–10); 3) Questioning Soviet reforms (11); 4) Returning to demand the Wall's removal (12); 5) Offering arms reductions and East–West cooperation (13–21); 6) Berlin's spirit and closing prediction that the Wall will fall (22–26).","probe":"Does your paper follow the exact same order? → No, the paper groups the standard first (Sec. 3), then the Wall opening and command together (Sec. 4).","rank":10},{"id":"q011","category":"context","confidence":96,"page":"pp. 4–5","question":"Explain Gorbachev's two reform terms, perestroika and glasnost, as he defined them at the 27th CPSU Congress.","key_terms":["Perestroika = restructuring (central goals remain)","Glasnost = openness within socialist institutions","No multiparty democracy / Western liberalism"],"answer":"At the 27th CPSU Congress (25 Feb 1986), perestroika ('restructuring') gave enterprises more autonomy to manage their affairs while the state still set central economic goals. Glasnost ('openness') meant public scrutiny and participation strictly within socialist institutions—neither promised multiparty elections or Western liberal freedoms.","probe":"What does CPSU stand for? → Communist Party of the Soviet Union.","rank":11},{"id":"q012","category":"devices","confidence":96,"page":"p. 7","question":"Quote: 'Freedom leads to prosperity. Freedom replaces the ancient hatreds among the nations with comity and peace. Freedom is the victor.' Name the rhetorical AND linguistic devices here.","key_terms":["anaphora ('Freedom')","tricolon / climax","personification ('Freedom is the victor')","lexical cohesion","weak coherence"],"answer":"Rhetorically it uses anaphora ('Freedom') in a tricolon rising to a climax, plus personification ('Freedom is the victor'), presenting wealth, peace, and victory as effects of one cause. Linguistically, repeating 'freedom' across the passage builds lexical cohesion—even though the leap from domestic freedom to international peace rests on weak coherence.","probe":"And what does 'lexical cohesion' mean? → Linking separate parts of a text through shared or repeated vocabulary.","rank":12},{"id":"q013","category":"devices","confidence":96,"page":"p. 8","question":"Quote: 'Are these the beginnings of profound changes in the Soviet state? Or are they token gestures...?' What linguistic term describes how 'these' and 'they' work here?","key_terms":["Grammatical cohesion (Halliday & Hasan)","Pronoun reference back to earlier text","Contrasts rival explanations of same steps"],"answer":"Grammatical cohesion—specifically anaphoric pronoun reference ('these' and 'they') linking back to the Soviet steps just named (prisoners, broadcasts, enterprises) so Reagan can contrast two competing interpretations of the exact same facts.","probe":"And how does that differ from 'this gate' and 'this wall' later? → 'These/they' point inside the text (grammatical cohesion); 'this gate/wall' point outside the text to the physical environment (situational reference).","rank":13},{"id":"q014","category":"theory","confidence":96,"page":"pp. 6, 10","question":"Explain Aristotle's distinction between inartistic proofs and artistic persuasion, and give two examples of inartistic proofs from your paper.","key_terms":["Inartistic = found external evidence","Artistic = speaker-invented persuasion","Examples: Marshall quote, Reichstag sign, von Weizsäcker quote"],"answer":"Inartistic proofs (Aristotle, bk. 1, ch. 2) are external pieces of evidence a speaker finds rather than invents—such as George Marshall's 1947 quote, the Reichstag Marshall Plan sign, and President von Weizsäcker's quote. Artistic persuasion is what the speaker invents rhetorically, like pairing Marshall with the sign or extending von Weizsäcker to all mankind.","rank":14},{"id":"q015","category":"drafts","confidence":96,"page":"pp. 12, 28","question":"How did the sentence right after the questions on Soviet reform change across the 21 May, 29 May, and 1 June drafts?","key_terms":["21/27 May: 'It is impossible to tell'","29 May: 'We want new agreements'","1 June: 'For we believe freedom and security go together'"],"answer":"On 21 and 27 May, the questions ended with the admission 'It is impossible to tell.' On 29 May that was replaced with 'We want new agreements' (arms cuts), and on 1 June with 'For we believe freedom and security go together'—anchoring the Wall test in a stated Western principle instead of admitted uncertainty.","rank":15},{"id":"q016","category":"reception","confidence":96,"page":"p. 16","question":"How did the Soviet side react in contemporary records—both publicly and privately?","key_terms":["TASS: 'openly provocative' & 'war-mongering'","Anatoly Chernyaev diary (14 June)","No effect on the '[policy] line'"],"answer":"Publicly, the Soviet news agency TASS dismissed the speech as 'openly provocative' and 'war-mongering.' Privately, Gorbachev's aide Anatoly Chernyaev wrote in his 14 June diary—while wondering if East Berlin concert unrest and Reagan's visit had unsettled Gorbachev—that moments like these had no effect on the '[policy] line.'","probe":"What does TASS stand for? -> Telegraph Agency of the Soviet Union (official Soviet state news agency).","rank":16},{"id":"q017","category":"reception","confidence":96,"page":"p. 16","question":"How did Western newspapers—The Guardian and El País—cover the speech, and why does applause at the gate prove little?","key_terms":["Adopted freedom/liberalization over glasnost/perestroika","El País overstated 'unmistakable'","Staged crowd: 30,000 invited guests, bussed-in US service families, police cadets"],"answer":"On 13 June both papers echoed Reagan's test in his own terms (freedom/liberalization instead of glasnost/perestroika), and El País even read more into 'unmistakable' than Reagan literally said. Yet both criticized the staging: 30,000 invited guests (El País) and a 'partisan crowd' of bussed-in US service families and plain-clothes police cadets (The Guardian)—so on-site applause proves little.","rank":17},{"id":"q018","category":"devices","confidence":95,"page":"pp. 9–10","question":"Reagan calls the border 'a gash of barbed wire' and says every man is 'forced to look upon a scar.' What rhetorical device is this, and which Aristotelian appeal does it build?","key_terms":["Metaphor (wound imagery)","Pathos","Division feels like harm demanding repair"],"answer":"Wound metaphors ('gash' and 'scar') cast a political border as a physical bodily injury. This builds pathos—appealing to the audience's emotions so the division feels like an open wound that urgently demands healing/repair.","rank":18},{"id":"q019","category":"theory","confidence":95,"page":"pp. 7–8, 11","question":"You use Halliday & Hasan and Zufferey & Degand. Clearly distinguish lexical cohesion, grammatical cohesion, situational reference, and coherence.","key_terms":["Lexical cohesion = repeated vocabulary","Grammatical cohesion = textual pronouns","Situational reference = pointing outside text","Coherence = inferred logical link"],"answer":"Lexical cohesion links a text on the surface via repeated vocabulary ('freedom'). Grammatical cohesion links clauses via pronouns referring back to earlier words ('these'/'they'). Situational reference uses demonstratives ('here,' 'this gate,' 'this wall') pointing outside the text to the physical setting. Coherence (Zufferey & Degand) is the underlying logical relation listeners must infer—which can be weak even when surface cohesion is strong.","rank":19},{"id":"q020","category":"drafts","confidence":95,"page":"pp. 13, 29, 31","question":"What happened to the German command and the bracketed audience note in the 1–3 June mark-up (Figs. 1–2), and what do they reveal?","key_terms":["'Herr Gorbachev, machen Sie dieses Tor auf' cut","'[This line in English for the American audience.]' cut","Main demand targeted US public too"],"answer":"The typed 1 June draft gave 'open this gate' in German and placed '[This line in English for the American audience.]' after 'tear down this wall.' The 1–3 June NSC/State mark-up struck out both the German command and that note—revealing that the climactic demand was consciously written for the American domestic audience as well as Berliners.","rank":20},{"id":"q021","category":"reception","confidence":95,"page":"p. 16","question":"Does Hans-Hermann Hertle trace the fall of the Berlin Wall on 9 November 1989 back to Reagan's speech? What does he trace it to instead?","key_terms":["No link to 1987 speech","East German travel announcement","TV reports, crowds, border guards' decisions"],"answer":"No—Hertle (2001) traces the opening of the Wall on 9 November 1989 to East Germany's travel-regulation announcement, television broadcasts, surging crowds, and border guards' on-the-spot decisions, not to Reagan's 1987 speech.","rank":21},{"id":"q022","category":"context","confidence":94,"page":"p. 4","question":"What did Reagan and Gorbachev agree on at the Geneva Summit in November 1985, and what did the joint statement leave untouched?","key_terms":["21 Nov 1985","Nuclear war cannot be won","No military superiority","Cultural/scientific contacts","Eastern Europe untouched"],"answer":"On 21 November 1985 they declared that 'a nuclear war cannot be won and must never be fought,' pledged not to seek military superiority, and expanded scientific, educational, and cultural contacts. However, it acknowledged continuing ideological differences and left Soviet control in Eastern Europe completely untouched.","rank":22},{"id":"q023","category":"devices","confidence":94,"page":"p. 12","question":"When Reagan switches from talking about 'Moscow' to addressing 'Mr. Gorbachev,' what technical trope is 'Moscow' and what is the effect of dropping it?","key_terms":["Place-for-institution metonymy (Brdar)","Creates one accountable leader","Human agency"],"answer":"'Moscow' is a place-for-institution metonymy—naming a capital city to stand for its government. Replacing it with 'Mr. Gorbachev' pins responsibility onto one concrete, accountable human agent so the demand cannot be brushed off.","rank":23},{"id":"q024","category":"theory","confidence":94,"page":"p. 13","question":"What are 'audience costs' according to James D. Fearon, and how do you apply them to Reagan's speech?","key_terms":["Fearon (1994)","Publics punish backing down from a public threat","No deadline or condition → no binding ultimatum"],"answer":"Fearon shows that audience costs bind leaders when domestic publics punish them for retreating from a public threat. Because Reagan set no deadline and attached no diplomatic condition to removing the Wall, he issued no threat he would be punished for not enforcing, and Gorbachev could continue INF talks without looking like he bowed to an ultimatum.","rank":24},{"id":"q025","category":"drafts","confidence":94,"page":"pp. 14, 29–30","question":"How did the White House drafts soften the passage immediately AFTER 'tear down this wall' to protect the missile talks?","key_terms":["21/27 May: 'must force the Soviets'","29 May: 'must resist Soviet expansion'","1 June: inserted 'I understand the fear of war' & 'Yet we seek peace'"],"answer":"The 21 and 27 May drafts used the harsh line 'we in the West must force the Soviets to deal with their internal problems.' On 29 May this was softened to 'must resist Soviet expansion,' and on 1 June 'I understand the fear of war' and 'Yet we seek peace' were inserted directly after the command.","rank":25},{"id":"q026","category":"reception","confidence":94,"page":"p. 17","question":"If no Soviet decision can be traced to the speech, why did it acquire such an enormous reputation after 1989?","key_terms":["One-sided test","Survival couldn't refute it","1989 fall seemed to vindicate it retrospectively"],"answer":"As long as the Wall stood, its survival could not refute a demand with no deadline and an open-ended closing prediction; once the Wall fell in 1989, events seemed to vindicate the speech retrospectively, creating its legendary reputation.","rank":26},{"id":"q027","category":"context","confidence":93,"page":"p. 5","question":"What were the US–Soviet arms talks in spring 1987 actually negotiating about?","key_terms":["Intermediate-range nuclear missiles (INF)","Soviet SS-20s","Elimination on both sides & site inspections"],"answer":"They negotiated the elimination of an entire class of intermediate-range nuclear missiles—such as the Soviet SS-20s Reagan mentions—on both sides, including concrete procedures for inspecting missile sites.","rank":27},{"id":"q028","category":"devices","confidence":93,"page":"pp. 10–11","question":"Quote: 'General Secretary Gorbachev, if you seek peace, if you seek prosperity for the Soviet Union and Eastern Europe, if you seek liberalization:' What devices are used and what is the subtle trick?","key_terms":["Anaphora + parallelism (tricolon)","Smuggles 'liberalization' alongside shared goals"],"answer":"It uses anaphora ('if you seek') and parallelism across three conditional clauses. Gorbachev shared peace and prosperity as goals, but 'liberalization' is Reagan's Western requirement—the parallel structure makes a contested Western demand sound like an already agreed-upon shared goal.","rank":28},{"id":"q029","category":"theory","confidence":93,"page":"pp. 5–6, 14–15","question":"Explain Andrew Kydd's signaling argument, and name the three places where you apply Kydd in your paper.","key_terms":["Costly signal an insincere rival avoids (Sec. 2.3)","Smaller reassurance signals under high mistrust (Sec. 5.2)","Too costly → both sincere & insincere refuse (Sec. 5.3)"],"answer":"Kydd (2000) argues that: (1) a gesture reveals genuine intentions only if it carries costs an insincere rival would avoid (Sec. 2.3); (2) under high mistrust, leaders need smaller reassurance signals, fitting Reagan's Berlin cooperation offers (Sec. 5.2); and (3) if a demand is so costly that both a sincere reformer and an insincere rival refuse it, refusal reveals nothing (Sec. 5.3).","rank":29},{"id":"q030","category":"context","confidence":92,"page":"p. 12","question":"You mention that Washington wanted to rebuild Reagan's credibility after Iran-Contra. What was the Iran-Contra affair?","key_terms":["1986–87 scandal","Secret arms sales to Iran","Funding Contra rebels in Nicaragua","Damaged Reagan's credibility"],"answer":"In 1986–87 it was revealed that members of the Reagan administration secretly sold arms to Iran (hoping to secure the release of American hostages) and diverted profits to fund anti-communist Contra rebels in Nicaragua despite a congressional ban—badly hurting Reagan's domestic standing.","rank":30},{"id":"q031","category":"devices","confidence":92,"page":"p. 10","question":"Look at how Reagan extends von Weizsäcker's quote: 'As long as this gate is closed, as long as this scar of a wall is permitted to stand, it is not the German question alone that remains open, but the question of freedom for all mankind.' Analyze the devices.","key_terms":["Anaphora ('As long as')","Closed gate vs. open question contrast","'Not… alone… but' universalizing extension","Inartistic proof → Reagan's own claim"],"answer":"Von Weizsäcker's quote serves as an inartistic proof for the German part. Reagan uses anaphora ('As long as'), preserves the closed-gate/open-question contrast, and uses the 'not… alone… but' construction to widen German unity into universal human freedom—an extension entirely his own, offered without proof.","rank":31},{"id":"q032","category":"reception","confidence":92,"page":"pp. 15–16","question":"What happened to the US–Soviet missile talks after the speech, and what can—and cannot—we conclude from that?","key_terms":["INF Treaty signed 8 Dec 1987","Talks continued undisturbed","Signing alone doesn't prove speech changed timing"],"answer":"Diplomacy continued uninterrupted and produced the Intermediate-Range Nuclear Forces (INF) Treaty on 8 December 1987. This confirms the demand did not derail talks, though concluding the treaty alone cannot prove whether the Berlin speech affected its timing.","rank":32},{"id":"q033","category":"traps","confidence":92,"page":"p. 11","question":"Wait—Reagan speaks at Berlin's 750th anniversary, praising the city's courage and history. Isn't that epideictic? Why do you insist on calling it deliberative?","key_terms":["Epideictic setting & praise passages","Driving function = urging specific future action","Aristotle bk. 1, chs. 3, 6"],"answer":"The occasion and opening/closing tributes to Berlin are indeed ceremonial (epideictic). However, under Aristotle's functional criterion, the speech's central turning point urges specific future political decisions—opening/removing the Wall, reducing INF arms, and launching Berlin cooperation—which makes its overarching rhetorical purpose deliberative.","rank":33},{"id":"q034","category":"thesis","confidence":91,"page":"pp. 3–4, 32–33","question":"Let's talk briefly about your working process. When did the idea come up to combine rhetorical analysis with the White House drafts and Soviet sources?","key_terms":["Reputation vs. influence gap","Primary archival sources","Two-part research question"],"answer":"While reviewing secondary literature (Rowland & Jones, Robinson, Wilson), the gap between the speech's legendary reputation and actual causal evidence stood out. Checking the Reagan Library draft packet showed how deliberately the wording was calibrated, and pairing that with FRUS memos, Politburo minutes, and Chernyaev's diary let the paper test reception directly.","probe":"What methods do you combine? → Classical rhetoric, discourse analysis, IR signaling theory, and historical/archival source analysis.","rank":34},{"id":"q035","category":"devices","confidence":91,"page":"p. 8","question":"Reagan says the Soviets 'may, in a limited way, be coming to understand the importance of freedom.' What modal verb and qualifiers restrict Soviet reform here—and what words does he leave out?","key_terms":["modal verb 'may' (mere possibility)","'in a limited way', 'Some', 'Certain'","'We hear much' (hearsay)","omits perestroika & glasnost"],"answer":"The modal verb 'may' turns Soviet understanding into a mere possibility, reinforced by qualifiers ('in a limited way,' 'Some,' 'Certain') and hearsay ('We hear much from Moscow'). Meanwhile, despite using German elsewhere, he completely omits Gorbachev's Russian terms perestroika and glasnost.","probe":"And how does he reframe enterprise autonomy? → As 'greater freedom from state control' (market freedom instead of socialist restructuring).","rank":35},{"id":"q036","category":"theory","confidence":91,"page":"pp. 5–6","question":"What is William Spaniel & Michael Poznansky's argument about 'bad-faith cooperation'?","key_terms":["Incompatible long-term aims","Temporary cooperation for tactical advantage","Cooperation alone proves nothing"],"answer":"Spaniel & Poznansky (2020) show that rival states with incompatible long-term goals can still cooperate temporarily for tactical advantage—meaning Soviet concessions in arms talks alone could not prove Gorbachev meant lasting systemic change rather than shoring up socialism.","rank":36},{"id":"q037","category":"drafts","confidence":91,"page":"p. 12","question":"Where does the idea of the Wall test come from—who are Peter Robinson and Ingeborg Elz?","key_terms":["Peter Robinson = White House speechwriter","Ingeborg Elz = West Berlin dinner host","prove glasnost & perestroika by removing the Wall"],"answer":"Peter Robinson was Reagan's White House speechwriter (note: your paper cites him without explicitly stating his role). He traces the challenge to West Berlin dinner host Ingeborg Elz, who remarked that Gorbachev could prove his glasnost and perestroika by removing the Wall.","rank":37},{"id":"q038","category":"drafts","confidence":91,"page":"pp. 12–13","question":"What alternative line did the top US diplomat in Berlin, John Kornblum, propose, and why did Peter Robinson reject it?","key_terms":["'One day, this ugly wall will disappear'","Omitted human agency","Asked nothing of Gorbachev"],"answer":"John Kornblum proposed 'One day, this ugly wall will disappear.' Robinson rejected it because it omitted human agency and demanded nothing from Gorbachev—turning a concrete test into a passive wish.","rank":38},{"id":"q039","category":"context","confidence":90,"page":"p. 5","question":"When George Shultz met Gorbachev in Moscow in April 1987, what was Gorbachev's main complaint about Washington?","key_terms":["14 April 1987","US Secretary of State","'A new burden'","'Pocket Soviet concessions'"],"answer":"Although they discussed concrete missile-elimination and inspection proposals, Gorbachev complained that Washington answered every Soviet move with 'a new burden' and thought it could 'just pocket Soviet concessions.'","rank":39},{"id":"q040","category":"devices","confidence":90,"page":"p. 7","question":"Quote: 'Where four decades ago there was rubble, today... Where a city's culture seemed to have been destroyed, today... Where there was want, today there's abundance.' What device is this and what is its effect?","key_terms":["parallelism","anaphora ('Where…')","antithesis","antonyms ('want' / 'abundance')","logos"],"answer":"Parallelism (with anaphora on 'Where…' and antithesis between 'want' and 'abundance' / past ruin and present revival). Repeating the same grammatical frame across industry, culture, and daily life makes West Berlin's revival feel like one unified achievement produced 'in freedom,' supporting an appeal to logos.","probe":"In linguistic terms, what do we call two words meaning the exact opposite, like 'want' and 'abundance'? -> Antonyms.","rank":40},{"id":"q041","category":"reception","confidence":90,"page":"pp. 16–17","question":"What does historian James Graham Wilson argue was more consequential than the 1987 Brandenburg Gate demand?","key_terms":["Reagan's 1988 Moscow remarks & direct diplomacy with Gorbachev","Policy decisions vs. rhetorical power (R. W. Apple)"],"answer":"While Rowland & Jones (citing R. W. Apple) credit the 1987 speech with strong rhetorical power, Wilson (2014)—looking at actual policy decisions—judges Reagan's 1988 Moscow remarks and direct diplomacy with Gorbachev more consequential.","rank":41},{"id":"q042","category":"traps","confidence":90,"page":"pp. 14–15","question":"Explain this in simple terms—I want to make sure I really understand your heading: 'A Test Refusal Cannot Refute.' What does that actually mean?","key_terms":["Asymmetric / non-falsifiable test","Refusal doesn't prove Gorbachev insincere","Refusal doesn't refute Reagan's claim either"],"answer":"It cuts both ways: first, refusing to tear down the Wall couldn't prove Gorbachev was an insincere reformer, because even a sincere reformer risked collapsing East Germany if he removed it; second, because Reagan set no deadline and closed by predicting the Wall would eventually fall, refusal couldn't prove Reagan wrong either.","rank":42},{"id":"q043","category":"context","confidence":89,"page":"p. 5","question":"What tension inside Moscow's own alliance did Gorbachev note at the Politburo on 16 April 1987?","key_terms":["Warsaw Pact","Czechoslovakia & East Germany","Public enthusiasm for perestroika","Allied regimes staying in power"],"answer":"Gorbachev noted that public enthusiasm for perestroika in Czechoslovakia—and similarly in East Germany—could embarrass their orthodox communist leaderships. Any Soviet concession in Europe risked Warsaw Pact stability because Eastern European public expectations clashed with allied governments' interest in staying in power.","rank":43},{"id":"q044","category":"devices","confidence":89,"page":"pp. 13–14","question":"Directly after 'tear down this wall,' Reagan builds a chain of connectives: 'To be sure… So… Yet… so…' Walk me through what each connective does.","key_terms":["'To be sure' (concession: resist expansion)","'So' (unassailable strength)","'Yet' (pivot to peace)","'so' (parallel duty: reduce arms)"],"answer":"'To be sure' concedes the need to resist Soviet expansion; the first 'So' draws the consequence of 'unassailable strength'; 'Yet' pivots toward peace; and the second 'so' makes striving to reduce arms on both sides a duty grammatically parallel to military strength—preventing the demand from appearing to end diplomacy.","rank":44},{"id":"q045","category":"devices","confidence":89,"page":"p. 15","question":"Compare 'Mr. Gorbachev, tear down this wall!' with the closing 'Yes, across Europe, this wall will fall.' What changed grammatically—and what does the modal verb 'will' express?","key_terms":["imperative -> agentless future prediction","modal verb 'will' (certainty)","rhyme (wall/fall)","Wall graffiti","keeps argument intact despite refusal"],"answer":"Reagan shifts from a personal imperative to an agentless future prediction ('this wall will fall,' quoting Wall graffiti, reinforced by the rhyme wall/fall). The modal 'will' expresses certainty while removing Gorbachev as the required agent—keeping Reagan's argument intact even if Moscow refuses.","rank":45},{"id":"q046","category":"theory","confidence":89,"page":"pp. 3, 17","question":"How do Rowland & Jones summarize the design of Reagan's speech, and how does your paper fit their view?","key_terms":["'Moral clarity tempered by pragmatism'","Uncompromising standard + demand that never had to be met"],"answer":"Rowland & Jones (2006) describe the speech as 'moral clarity tempered by pragmatism.' Your paper shows the exact mechanism behind that pairing: an uncompromising Western freedom standard paired with a public demand that carried no deadline or condition and therefore never had to be met for diplomacy to continue.","rank":46},{"id":"q047","category":"drafts","confidence":89,"page":"p. 13","question":"Who opposed keeping the line inside the US government, who mediated, and when did Reagan make the final decision?","key_terms":["Opposed: State Dept, NSC, Kornblum, Shultz ('an affront')","Griscom ('put a marker out there')","Rodman mediated","Colin Powell sent 3 June mark-up","Reagan decided 5 June"],"answer":"The State Department, NSC, Kornblum, and Secretary Shultz called it provocative and 'an affront to Mr. Gorbachev.' White House aide Thomas Griscom replied it 'would put a marker out there'; NSC aide Peter Rodman mediated by defending the line while toning down other parts; Deputy NSA Colin Powell sent the 3 June mark-up; and Reagan decided on 5 June to keep the line.","rank":47},{"id":"q048","category":"traps","confidence":89,"page":"p. 9","question":"Wait—the Berlin Wall was an East German border fortification, not a Soviet border. Why demand its removal from Gorbachev?","key_terms":["155-km East German border fortification","prepared at opening as Soviet-imposed European barrier","East Germany depended on Soviet forces"],"answer":"Precisely because the 155-km Wall was an East German fortification, it wasn't an obvious test of Soviet reform on its own. Reagan has to prepare that wider meaning from the opening—framing the Wall as part of 'a vast system of barriers' dividing Europe and widening the German question to human freedom—while historically East Germany relied on Soviet backing.","rank":48},{"id":"q049","category":"context","confidence":88,"page":"p. 6","question":"What was the official occasion of Reagan's speech on 12 June 1987?","key_terms":["Berlin's 750th anniversary","Brandenburg Gate, West Berlin"],"answer":"West Berlin's 750th-anniversary celebrations, delivered directly in front of the Brandenburg Gate on 12 June 1987.","rank":49},{"id":"q050","category":"devices","confidence":88,"page":"pp. 6–7","question":"Quote: '...just as truth can flourish only when the journalist is given freedom of speech, so prosperity can come about only when the farmer and businessman enjoy economic freedom.' How does this wording work?","key_terms":["Repetition of 'only when' (necessary condition)","Parallel pairing (journalist ↔ farmer & businessman)","Political + economic freedom merged into one principle"],"answer":"Repeating 'only when' turns each freedom into a strict necessary condition, and placing the journalist beside the farmer and businessman merges political and economic freedom into a single principle—allowing West Germany's economic success to count as evidence for political freedom too.","rank":50},{"id":"q051","category":"reception","confidence":88,"page":"p. 15","question":"After the speech, Reagan remarked: 'Jericho didn't last forever.' What does that refer to, and what does it show about his expectations?","key_terms":["Biblical walls of Jericho (Book of Joshua)","Did not expect immediate compliance","Long-term moral/historical patience"],"answer":"It refers to the Old Testament story of the walls of Jericho eventually crumbling through faith and perseverance. Even though Reagan genuinely wanted the Wall down, the remark shows he did not expect Gorbachev to comply soon—matching his closing prediction rather than an ultimatum.","rank":51},{"id":"q052","category":"traps","confidence":88,"page":"pp. 16–17","question":"But the Wall did fall two years later in 1989—so wasn't the speech successful after all?","key_terms":["Hertle (travel announcement, TV, crowds, border guards)","Chernyaev ('no effect on policy line')","Shultz 26 June memo silent","hindsight vindication vs. causal proof"],"answer":"Outcome is not causal proof. Shultz's 26 June memo ignores Berlin, Chernyaev records no impact on Soviet policy, Wilson credits 1988 Moscow diplomacy instead, and Hertle traces 9 Nov 1989 to East Germany's travel announcement, TV reports, crowds, and border guards. The speech looks successful in hindsight because a no-deadline prediction could never be refuted while the Wall stood.","rank":52},{"id":"q053","category":"thesis","confidence":87,"page":"p. 3","question":"What is your exact research question, and what is your core thesis?","key_terms":["Gorbachev's stated goals → public test","Contemporary evidence of effects","Freedom = standard, Wall = test"],"answer":"Research question: How does Reagan's speech turn Gorbachev's stated goals into a public test of reform, and what does contemporary evidence reveal about its effects? Thesis: Reagan makes political and economic freedom the standard and the Wall its test—too big for a token gesture, yet leaving the missile talks free—producing a one-sided test whose subsequent record shows continuing talks and no Soviet decision traced to the demand.","rank":53},{"id":"q054","category":"context","confidence":87,"page":"p. 13","question":"What was the West German government's attitude toward Reagan's speech beforehand, and who voiced it?","key_terms":["Chancellor Helmut Kohl","Mayor Eberhard Diepgen","'No harsh polemics'","Protect contacts with East Germany"],"answer":"West German officials feared confrontational rhetoric would damage their contacts with East Germany. Chancellor Helmut Kohl and Governing Mayor Eberhard Diepgen explicitly asked for 'no harsh polemics,' and State Department officials warned the line would put Kohl 'in a very delicate position.'","rank":54},{"id":"q055","category":"devices","confidence":87,"page":"p. 9","question":"Ethos: As what kind of leader does Reagan present himself at the opening—and what problem did he have building ethos in Berlin?","key_terms":["presidential continuity since JFK","'duty to speak, in this place, of freedom'","American president speaking for a divided European city","Iran-Contra credibility hit","'Es gibt nur ein Berlin'"],"answer":"He faced two ethos hurdles: why an American president can speak for a divided European city, and weakened domestic credibility after Iran-Contra. He builds ethos through presidential continuity since Kennedy ('duty to speak, in this place, of freedom'), addressing East Berliners directly, and declaring 'Es gibt nur ein Berlin'—though that common ground is asserted rather than proven (Ivanova).","rank":55},{"id":"q056","category":"theory","confidence":87,"page":"pp. 7, 9","question":"What two critical objections from Tatiana Ivanova do you use against Reagan's arguments?","key_terms":["East/West contrast doesn't prove freedom alone brings prosperity","Speed and cost omitted","Common ground asserted rather than shown"],"answer":"First (p. 7), Ivanova notes that contrasting East and West does not prove freedom alone always brings prosperity, nor show how fast or at what cost. Second (p. 9), Reagan's claim of shared common ground with Berliners ('Es gibt nur ein Berlin') is rhetorically asserted rather than demonstrated.","rank":56},{"id":"q057","category":"traps","confidence":87,"page":"p. 16","question":"Why did you pick The Guardian and El País specifically for Western reception, instead of American or West German newspapers?","key_terms":["Non-US, non-West-German European lens","Independent verification of Reagan's framing & crowd staging","Primary 13 June 1987 reports"],"answer":"Using a major British paper (The Guardian) and a major Spanish paper (El País) from the very next morning (13 June 1987) shows how Reagan's freedom/liberalization framing traveled across Western Europe—while still providing critical outside observers who exposed the staged, partisan crowd at the Gate.","rank":57},{"id":"q058","category":"devices","confidence":86,"page":"p. 14","question":"Look at the transition from 'tear down this wall!' to 'I invite Mr. Gorbachev: Let us work…' and 'true openness.' What grammatical and tonal shift happens here?","key_terms":["Imperative → inclusive invitation ('Let us')","'True openness' implies Soviet openness falls short","'Break down barriers' = shared work"],"answer":"He moves from confrontational imperatives to an inclusive invitation ('I invite Mr. Gorbachev: Let us work'). While 'true openness' subtly implies Soviet openness falls short, 'break down barriers' reframes the Wall demand as joint, incremental cooperation the two sides can start immediately.","rank":58},{"id":"q059","category":"context","confidence":85,"page":"p. 15","question":"What did Gorbachev tell the Politburo on 8 May 1987 about Soviet forces in Eastern Europe?","key_terms":["Allied regimes relied on Soviet troops","Cuts must not look like 'a retreat'","East German leaders resisted reform (Wentker)"],"answer":"He stated that allied Eastern European governments relied on Soviet forces and that troop cuts there must not look like 'a retreat.' Meanwhile, Hermann Wentker shows East German leaders actively resisted Soviet reform, and Rowland & Jones note East Germany could not survive without the Wall.","rank":59},{"id":"q060","category":"devices","confidence":85,"page":"pp. 8, 14","question":"Everybody has the personal pronoun 'we' in their speech. How does Reagan's use of 'we' / 'us' shift across the passages you analyze?","key_terms":["Western 'we' ('We hear much', 'we believe', 'we in the West')","Shared East–West 'we' (antimetabole)","Cooperative 'Let us work'"],"answer":"In Sec. 3.3, 'We hear much' and 'we believe that freedom and security go together' mark a distinctly Western premise opposed to Moscow; after the command, 'we in the West' still denotes the alliance, then shifts in the antimetabole ('we are armed because we mistrust each other') to include East and West together, and finally becomes the inclusive 'Let us work' inviting Gorbachev.","rank":60},{"id":"q061","category":"theory","confidence":85,"page":"p. 15","question":"How does Brandon K. Yoder support your argument in Section 5.3 ('A Test Refusal Cannot Refute')?","key_terms":["Barriers to cooperative signaling (2026)","Both sincere reformer & insincere rival refuse overly costly demand"],"answer":"Alongside Kydd, Yoder (2026) highlights barriers to cooperative signaling: when complying with a demand (like removing the Wall, risking East German collapse) is prohibitively costly even for a sincere reformer, both sincere and insincere leaders refuse, so refusal cannot prove bad faith.","rank":61},{"id":"q062","category":"reception","confidence":85,"page":"p. 16","question":"What evidence do you cite for how people in East Berlin reacted to the speech?","key_terms":["Stasi (MfS / Bundesarchiv) photographs","The Guardian report","Small crowds listening on East side","Chernyaev mentions East Berlin concert unrest"],"answer":"Stasi photographs preserved in the Bundesarchiv show groups in East Berlin who gathered to listen, and The Guardian reported a small crowd there (Chernyaev's 14 June diary also linked Reagan's visit to the East Berlin rock-concert unrest days earlier).","rank":62},{"id":"q063","category":"traps","confidence":85,"page":"p. 8","question":"You write that 'greater freedom from state control' recasts socialist enterprise autonomy as market freedom. I didn't quite get that—that's a real question.","key_terms":["perestroika = autonomy under central planning","'freedom from state control' sounds like free market","shifts Gorbachev's socialist reform onto Reagan's Western standard"],"answer":"Under perestroika, Gorbachev gave state enterprises more room to manage day-to-day operations, while central planners still set the economy's main goals. By calling this 'greater freedom from state control,' Reagan makes socialist restructuring sound like a hesitant first step toward Western free markets—judging it on his own terms.","rank":63},{"id":"q064","category":"devices","confidence":84,"page":"p. 6","question":"Reagan quotes George Marshall's 1947 statement right next to a Reichstag sign reading 'The Marshall plan is helping here to strengthen the free world.' What rhetorical effect does pairing them create?","key_terms":["Inartistic proofs paired by artistic persuasion","Makes strengthening 'the free world' sound humanitarian, not anti-Soviet"],"answer":"Marshall's quote ('not against any country or doctrine, but against hunger, poverty, desperation, and chaos') and the Reichstag sign are external inartistic proofs, while juxtaposing them is Reagan's artistic persuasion—making Cold War alliance-building sound like pure humanitarian relief.","rank":64},{"id":"q065","category":"traps","confidence":84,"page":"pp. 5, 32–33","question":"On page 5 you write 'Claude's translation' in square brackets for the Russian Gorbachev quote. Why did you cite a Russian primary source and translate it with AI instead of using an English edition?","key_terms":["Primary-text fidelity to exact Russian terms (гласность / демократизм)","Full transparency in citation & KI-Verzeichnis"],"answer":"Going straight to the Russian 27th Congress text preserves Gorbachev's exact wording—glasnost and demokratizm—which is central to contrasting his socialist vocabulary with Reagan's 'liberalization,' and marking 'Claude's translation' transparently documents how the English rendering was produced.","rank":65},{"id":"q066","category":"context","confidence":84,"page":"pp. 5, 13, 16","question":"Quick terminology check on acronyms and institutions you mention: what do CPSU, NSC, TASS, Politburo, and Stasi mean?","key_terms":["CPSU = Communist Party of the Soviet Union","NSC = National Security Council","TASS = Telegraph Agency of the Soviet Union","Politburo = top CPSU decision-making body","Stasi = GDR Ministry for State Security (MfS)"],"answer":"CPSU: Communist Party of the Soviet Union; Politburo: its top leadership/decision-making body; TASS: official Soviet state news agency (Telegraph Agency of the Soviet Union); Stasi (MfS): East Germany's Ministry for State Security; NSC: US National Security Council advising the President on foreign/security policy.","rank":66},{"id":"q067","category":"traps","confidence":83,"page":"p. 16","question":"Chernyaev mentions 'the East Berlin concert unrest.' What concert was that? That's a real question.","key_terms":["June 1987 Concert for Berlin (Reichstag)","David Bowie, Genesis, Eurythmics","East Berlin youths listening at the Wall clashed with police","'Die Mauer muss weg'"],"answer":"Days before Reagan's visit (early June 1987), major rock concerts (David Bowie, Genesis, Eurythmics) took place next to the Reichstag in West Berlin. East Berlin youths gathered behind the Wall to listen, clashed with police/Stasi, and chanted 'Die Mauer muss weg'—which Chernyaev worried might have unsettled Gorbachev alongside Reagan's speech.","rank":67},{"id":"q068","category":"drafts","confidence":83,"page":"pp. 27–31","question":"How many drafts did you compare in Appendix B, which dates are they from, and how many passages did you track?","key_terms":["4 dated drafts (21, 27, 29 May & 1 June)","1–3 June mark-up sent by Colin Powell (3 June)","4 key passages in Table 1","Reagan Library NSC/State packet"],"answer":"Four dated drafts (21, 27, 29 May and 1 June 1987) plus the 1–3 June handwritten mark-up sent by Deputy NSA Colin Powell on 3 June—tracking four key passages into the delivered 12 June text (Table 1 and Figs. 1–2).","rank":68},{"id":"q069","category":"reception","confidence":83,"page":"pp. 13, 16, App. A","question":"Who actually made up the audience for this speech—locally, across the Wall, and internationally?","key_terms":["30,000 invited guests / 'partisan crowd' (US service families, police cadets)","small East Berlin crowds (Stasi photos / Guardian)","broadcast across Western Europe & North America","US domestic public (1 June draft note)"],"answer":"In front of the podium: ~30,000 invited guests—a managed 'partisan crowd' including bussed-in US military families and plain-clothes police cadets. Across the Wall: small groups of East Berliners captured in Stasi photos. Globally: broadcast across Western Europe, North America, and into the East—with the 1 June draft note proving the climactic line specifically targeted the American public.","rank":69},{"id":"q070","category":"thesis","confidence":82,"page":"p. 3","question":"Which three existing works do you position your paper against in the introduction, and what does each focus on?","key_terms":["Rowland & Jones (moral clarity)","Peter Robinson (White House dispute)","James Graham Wilson (1988 Moscow diplomacy)"],"answer":"Rowland & Jones (2006) trace the speech's rhetorical power to moral clarity tempered by pragmatism; Peter Robinson (2007) recounts the internal White House fight over the Wall demand; James Graham Wilson (2014) compares its significance unfavorably with Reagan's 1988 diplomacy in Moscow.","rank":70},{"id":"q071","category":"context","confidence":82,"page":"p. 6","question":"What was the Marshall Plan that Reagan cites, and why did he bring it up in 1987?","key_terms":["George Marshall (June 1947)","40th anniversary","Postwar European recovery","Reframed as humanitarian relief"],"answer":"Announced by Secretary of State George Marshall exactly 40 years earlier (June 1947), it was the US economic recovery program for postwar Europe. Reagan cited its 40th anniversary and a Reichstag display to cast US postwar involvement as humanitarian relief against 'hunger, poverty, desperation, and chaos' rather than anti-Soviet Cold War hostility.","rank":71},{"id":"q072","category":"theory","confidence":82,"page":"pp. 6–10","question":"Walk me through Aristotle's three appeals—ethos, pathos, and logos—in your analysis of the speech.","key_terms":["Ethos: JFK presidential continuity / duty","Pathos: gash & scar wound metaphors","Logos: postwar West Berlin recovery vs. Soviet shortages"],"answer":"Ethos is built at the opening via presidential continuity since JFK and a shared 'duty to speak of freedom' (p. 9). Pathos is built through wound imagery ('gash of barbed wire,' 'scar') making division feel like an injury (p. 10). Logos operates through apparent demonstration—contrasting West Berlin's postwar recovery and doubled living standards with Khrushchev's boast and Soviet food shortages (p. 7).","rank":72},{"id":"q073","category":"reception","confidence":82,"page":"p. 16","question":"You note that El País read more into the word 'unmistakable' than Reagan actually said. What is the exact difference?","key_terms":["El País: Soviet system was changing","Reagan: only 'advance dramatically the cause of freedom and peace'"],"answer":"El País took 'unmistakable' as meaning proof that the entire Soviet system was changing, whereas Reagan's literal sentence claimed only that the sign would 'advance dramatically the cause of freedom and peace'—showing how strongly Western press amplified his framing.","rank":73},{"id":"q074","category":"traps","confidence":81,"page":"App. A pp. 18–26","question":"There are several famous passages in the full speech in Appendix A that you didn't analyze—like SDI, the Alexanderplatz TV tower cross, 'Berliner Schnauze,' or the demonstrators at the end. Why did you leave them out?","key_terms":["Focused on research question (standard, test, size of demand)","Avoided unfocused line-by-line summary","Know briefly what each does"],"answer":"A focused 15-page paper cannot give every paragraph equal space; the analysis tracks the exact chain answering the research question—standard (Sec. 3), test (Sec. 4), and calibration against missile talks (Sec. 5). The omitted parts serve secondary functions: 'Koffer in Berlin' / 'Berliner Schnauze' build local rapport/ethos, SDI reinforces 'unassailable strength,' the TV tower cross symbolizes spiritual resilience, and para. 25 turns demonstrators' right to protest into proof of Western freedom.","rank":74},{"id":"q075","category":"drafts","confidence":80,"page":"p. 29","question":"How did the three commands themselves evolve from the 21 May draft to the 27 May and 29 May drafts?","key_terms":["21 May: 2 commands ('Come here' + German 'reissen Sie diese Mauer neider [sic]')","27 May: added 3rd ('machen Sie dieses Tor auf') + English 'tear down'","29 May: 'Herr' → 'Mr.'"],"answer":"On 21 May there were only two commands—'Come here, to this gate' and the misspelled German 'Herr Gorbachev, reissen Sie diese Mauer neider [sic].' On 27 May the middle command ('open this gate' in German) was added and 'tear down this wall' moved into English; on 29 May 'Herr' became 'Mr.' before 'tear down this wall.'","rank":75},{"id":"q076","category":"devices","confidence":80,"page":"p. 10","question":"Why can 'not the German question alone that remains open, but the question of freedom for all mankind' be called a hyperbole?","key_terms":["hyperbole (exaggeration)","von Weizsäcker covers only German question","no evidence freedom everywhere depends on one Berlin crossing"],"answer":"Von Weizsäcker's authority only backs the German question. Extending it to 'freedom for all mankind' is Reagan's own hyperbolic claim, since the speech gives no evidence that human freedom everywhere on earth depends on one gate in Berlin.","rank":76},{"id":"q077","category":"context","confidence":79,"page":"p. 9","question":"Why wasn't the Berlin Wall an obvious measure of Soviet reform in the first place?","key_terms":["155-km border fortification","Built by East Germany (GDR)","Stop emigration to the West"],"answer":"Built to stop people from leaving East Berlin for the West, the 155-kilometre Wall was technically an East German border fortification—not an internal Soviet policy—so Reagan had to work from the opening of the speech to frame it as a symbol of Soviet-imposed division across all of Europe.","rank":77},{"id":"q078","category":"devices","confidence":79,"page":"p. 8","question":"Why does Reagan's phrase 'we believe that freedom and security go together' matter in your analysis of Section 3.3?","key_terms":["Marks freedom standard as Western premise","At odds with Gorbachev's 1986 socialist goal","Replaced 'It is impossible to tell' on 1 June"],"answer":"The phrase 'we believe' openly flags the freedom standard as a Western ideological premise—incompatible with Gorbachev's 1986 project of renewing socialism—and in the 1 June draft it replaced the earlier admission 'It is impossible to tell.'","rank":78},{"id":"q079","category":"reception","confidence":79,"page":"p. 17","question":"What caveat or limit do you acknowledge at the end of Section 6 regarding the lack of Soviet evidence?","key_terms":["Silence in available records ≠ proof of zero long-term influence","Need evidence Soviet/GDR officials weighed demand"],"answer":"Silence in the currently available diplomatic and diary records does not strictly rule out subtle longer-term influence—only affirmative evidence that Soviet or East German officials weighed the demand could demonstrate it.","rank":79},{"id":"q080","category":"context","confidence":78,"page":"pp. 9–10, App. A","question":"Reagan opens by mentioning John F. Kennedy. When was Kennedy in Berlin, what famous line did he say, and how does Reagan echo him?","key_terms":["26 June 1963 ('24 years ago')","'Ich bin ein Berliner'","Reagan: 'Every man is a Berliner, forced to look upon a scar'","Fagiolo & Giunta compare both speeches"],"answer":"Kennedy visited Berlin on 26 June 1963 ('Twenty four years ago') at City Hall and declared 'Ich bin ein Berliner.' Reagan places himself in a presidential line starting with Kennedy and echoes him with 'Every man is a Berliner, forced to look upon a scar' (compared by Fagiolo & Giunta).","rank":80},{"id":"q081","category":"traps","confidence":77,"page":"pp. 7–8","question":"Wait—if Reagan's argument from postwar recovery to international peace rests on 'weak coherence,' why was the speech still considered rhetorically powerful?","key_terms":["Strong surface cohesion + anaphora mask logical leap","Moral clarity (Rowland & Jones)","Ethos + pathos carry logos"],"answer":"Because rhetorical persuasiveness is not the same as formal deductive proof. Strong lexical cohesion ('freedom'), rhythmic anaphora, vivid postwar contrast, and high moral clarity let listeners smoothly infer the missing causal step between domestic prosperity and international peace.","rank":81},{"id":"q082","category":"context","confidence":76,"page":"p. 7","question":"Who was Nikita Khrushchev, and why does Reagan quote his 1950s boast 'We will bury you'?","key_terms":["Former Soviet leader","1950s prediction of communist triumph","Contrasted with Soviet food shortages & backwardness"],"answer":"Khrushchev was the Soviet leader in the 1950s–60s who boasted communism would outpace capitalism ('We will bury you'). Reagan quotes him to contrast communist boastfulness with 1980s 'technological backwardness' and a Soviet Union that 'still cannot feed itself.'","rank":82},{"id":"q083","category":"devices","confidence":76,"page":"p. 10","question":"Quote: 'Standing before the Brandenburg Gate, every man is a German, separated from his fellow men. Every man is a Berliner, forced to look upon a scar.' How does this widen the Wall's meaning?","key_terms":["Anaphora ('Every man is...')","Echoes JFK's 'Ich bin ein Berliner'","Universalizes local border into human wound"],"answer":"Using anaphora ('Every man is…'), echoing JFK's 1963 Berlin speech, and ending on the wound metaphor 'scar,' Reagan turns a local German border barrier into a universal human injury shared by all listeners.","rank":83},{"id":"q084","category":"thesis","confidence":75,"page":"pp. 11–12","question":"What is the central strategic tension the climactic demand had to solve?","key_terms":["Too small → token gesture","Too big → ends INF missile talks"],"answer":"A demand too small could be answered with a minor token gesture that left the Soviet system unchanged, while a demand too large could alienate Moscow and derail the ongoing US–Soviet intermediate-range missile negotiations.","rank":84},{"id":"q085","category":"theory","confidence":75,"page":"p. 12","question":"Why do you cite Mario Brdar on metonymy, and what kind of metonymy is involved?","key_terms":["Place-for-institution metonymy","'Moscow' → Soviet government","Replaced by personal address 'Mr. Gorbachev'"],"answer":"Brdar (2015) analyzes place-for-institution metonymy—using a capital ('Moscow') to stand for its government. Shifting from 'Moscow' to 'Mr. Gorbachev' strips away institutional abstraction and confronts a single accountable leader.","rank":85},{"id":"q086","category":"drafts","confidence":75,"page":"p. 29","question":"In the 21 May draft you quote 'Herr Gorbachev, reissen Sie diese Mauer neider [sic].' What does [sic] mean—and what does that draft reveal?","key_terms":["[sic] = 'thus' (spelling error in original: 'neider' for 'nieder')","first draft put the Wall command in German"],"answer":"Latin 'sic' ('thus') flags that the misspelling 'neider' (for 'nieder') is in the original White House draft rather than your typo. It also shows that in the very first draft, Reagan's speechwriters originally planned to deliver 'tear down this wall' in German.","rank":86},{"id":"q087","category":"traps","confidence":74,"page":"pp. 12–14","question":"Isn't there a contradiction in saying Reagan wanted to rule out a token gesture, yet immediately afterwards invited Gorbachev to small cooperation steps like youth exchanges and joint Olympics?","key_terms":["Distinction between proving systemic reform vs. reducing mistrust","Kydd: small reassurance signals under high mistrust","Doesn't lower the main standard"],"answer":"Not a contradiction—it's deliberate two-track calibration. Small steps like youth exchanges or air access cannot pass Reagan's grand test of systemic reform, so the standard stays uncompromising; yet under Kydd's theory of high mistrust, offering smaller reassurance signals keeps diplomacy alive while the Wall still stands.","rank":87},{"id":"q088","category":"context","confidence":73,"page":"p. 7","question":"How does Reagan explain West Germany's and West Berlin's postwar economic recovery (the Wirtschaftswunder)?","key_terms":["Reduced tariffs, free trade, lower taxes","Living standards doubled 1950–1960","Adenauer, Erhard, Reuter"],"answer":"He credits postwar German leaders (Adenauer, Erhard, Reuter) with reducing tariffs, expanding free trade, and lowering taxes, noting that living standards doubled between 1950 and 1960.","rank":88},{"id":"q089","category":"drafts","confidence":72,"page":"p. 30","question":"Why can you only date the hand mark-up on the 1 June draft to 'between 1 and 3 June'?","key_terms":["Peter Rodman's 3 June covering memo","Newest changes marked in red","Black-and-white archive copy shows no color"],"answer":"Peter Rodman's 3 June covering memo states that the newest revisions were marked in red, but because the Reagan Library archival scan is monochrome (no color visible), the mark-ups can only be dated to the 1–3 June window.","rank":89},{"id":"q090","category":"devices","confidence":71,"page":"p. 4, App. A p. 19","question":"What function does the sentence 'Yet I do not come here to lament' have in the speech's structure?","key_terms":["Structural pivot","Moves from Wall / pathos of division → hope, triumph & postwar history (logos)"],"answer":"It acts as the major structural pivot right after the opening description of the Wall and von Weizsäcker's quote, shifting the speech away from lamenting division into the upbeat historical argument ('a message of hope… a message of triumph') that establishes freedom as the standard.","rank":90},{"id":"q091","category":"traps","confidence":71,"page":"pp. 4, 17","question":"If you were to criticize your own paper—what are the main limitations of your methodology or sources?","key_terms":["Limited Soviet/East German archival access","Textual/draft focus rather than speech delivery/audio-visual reception","Silence in records can't rule out indirect cultural influence"],"answer":"First, contemporary Soviet and East German reaction is bounded by the declassified diaries and Politburo notes available—silence cannot strictly disprove indirect or delayed psychological influence. Second, the paper focuses on written transcripts, drafts, and press/diplomatic records rather than vocal delivery, television framing, or longitudinal public polling.","rank":91},{"id":"q092","category":"context","confidence":70,"page":"p. 8","question":"Which three concrete Soviet reform steps does Reagan actually acknowledge in his speech?","key_terms":["Released political prisoners","Reduced foreign broadcast jamming","Greater enterprise autonomy"],"answer":"He mentions that some political prisoners have been released, certain foreign news broadcasts are no longer jammed, and some economic enterprises have been permitted 'greater freedom from state control.'","rank":92},{"id":"q093","category":"thesis","confidence":68,"page":"pp. 32–33, 41–42","question":"You have a very detailed AI log in Appendix C—over two million words processed. How did you make sure the thinking and argument stayed your own?","key_terms":["Own question, thesis & prose","AI = search, retrieval, verification","115 citations verified"],"answer":"The research question, outline, central 'one-sided test' argument, source selection, and every sentence of the text were written independently. AI tools were used strictly as a research and verification pipeline—searching citation networks, organizing full texts, checking logical gaps, verifying 115 citations/dates against originals, and copy-editing.","rank":93},{"id":"q094","category":"theory","confidence":68,"page":"pp. 7, 9","question":"Where do you draw on Viala-Gaudefroy, Giwojno, Klingbeil et al., and Fagiolo & Giunta?","key_terms":["Viala-Gaudefroy: freedom as one principle / Wall as test","Giwojno: Aristotelian rules","Klingbeil: Marshall relief & gate action","Fagiolo & Giunta: lexical cohesion & 'As long as'"],"answer":"They reinforce the close reading: Viala-Gaudefroy on merging political/economic freedom and framing the Wall as a test; Giwojno on Aristotelian ethos and parallelism; Klingbeil et al. on Marshall Plan humanitarian framing and turning freedom into one observable action; Fagiolo & Giunta on 'freedom' lexical cohesion and the 'As long as' closed/open link.","rank":94},{"id":"q095","category":"traps","confidence":67,"page":"App. A p. 22","question":"In Appendix A (para. 15), Reagan mentions the 'Strategic Defense Initiative.' What was SDI, and why was it controversial in the 1987 arms talks?","key_terms":["Space/missile-defense shield ('Star Wars')","Shifted from offensive retaliation to defense","Major Soviet sticking point in arms talks"],"answer":"SDI (nicknamed 'Star Wars') was Reagan's proposed missile-defense research program designed to intercept nuclear missiles rather than rely solely on offensive retaliation. Moscow fiercely opposed it as destabilizing, making it one of the toughest obstacles in US–Soviet arms negotiations.","rank":95},{"id":"q096","category":"context","confidence":66,"page":"pp. 4–5","question":"You quote Gorbachev in Russian: 'Без гласности нет и не может быть демократизма.' What does it mean, and why did you include it?","key_terms":["'Without openness, democratic practice is impossible'","27th Congress (sec. III)","Socialist institutions, not liberal democracy"],"answer":"Translated as 'Without openness, democratic practice is impossible' (27th CPSU Congress report, sec. III), it shows Gorbachev explicitly linked openness to 'democracy'—but strictly inside socialist institutions, proving both leaders used similar words for incompatible political orders.","rank":96},{"id":"q097","category":"devices","confidence":66,"page":"p. 15, App. A p. 25","question":"In the closing line—'For it cannot withstand faith; it cannot withstand truth. The wall cannot withstand freedom.'—what devices reinforce the closing prediction?","key_terms":["Anaphora / parallelism ('cannot withstand')","Tricolon (faith, truth, freedom)","Abstract ideals replace Gorbachev as agent"],"answer":"Anaphora and parallelism ('cannot withstand') in a closing tricolon (faith, truth, freedom) present abstract moral forces—rather than any specific Soviet decision—as the irresistible agents that will bring the Wall down.","rank":97},{"id":"q098","category":"drafts","confidence":65,"page":"p. 27","question":"Look at Appendix B row 1: how did the wording of the invitation at the end of 'if you seek liberalization' change from 21/27 May to 1 June?","key_terms":["21 & 29 May: 'come to Berlin'","27 May: 'come back' + 'truly seek'","1 June: 'Come here, to this gate' (situational reference)"],"answer":"The May drafts said 'come to Berlin' (or 'come back' with 'truly seek' on 27 May). On 1 June it tightened to 'Come here, to this gate,' introducing the immediate situational reference to the physical Brandenburg Gate behind Reagan.","rank":98},{"id":"q099","category":"traps","confidence":63,"page":"App. A p. 26","question":"In paragraph 25 of your Appendix A, Reagan addresses anti-Reagan demonstrators in West Berlin. What rhetorical move does he make there?","key_terms":["Turns protest itself into proof of freedom","Irony: under the system they allegedly seek, they couldn't protest"],"answer":"He turns dissent into proof of his own thesis: asking whether the demonstrators realize that under the totalitarian government they seemingly prefer, 'no one would ever be able to do what they're doing again.'","rank":99},{"id":"q100","category":"context","confidence":62,"page":"p. 14, App. A p. 23","question":"What four concrete Berlin cooperation proposals does Reagan make to Gorbachev while the Wall still stands?","key_terms":["Expanded commercial air access","UN / international conferences","Summer youth & cultural exchanges","Joint East–West Olympic Games"],"answer":"Expanding commercial air access to make West Berlin an aviation hub, hosting UN/international meetings on human rights and arms control, sponsoring youth and cultural exchanges between East and West Berlin, and holding future Olympic Games jointly across both parts of Berlin (citing South Korea's 1988 offer to the North).","rank":100},{"id":"q101","category":"thesis","confidence":60,"page":"p. 17","question":"What general methodological lesson about analyzing political speeches do you draw at the very end?","key_terms":["What demands could have proved","Not just whether predictions came true","Evidence officials weighed it"],"answer":"A political speech's effect must be measured by what its demands could actually have proved at the time—and by evidence that decision-makers weighed them—not merely by whether its predictions later came true.","rank":101},{"id":"q102","category":"traps","confidence":59,"page":"App. A p. 25","question":"In paragraph 23 of Appendix A, Reagan tells the story of sunlight hitting the Alexanderplatz TV tower in East Berlin. What is the symbolic point of that anecdote?","key_terms":["Secular communist tower reflects light in the shape of a cross ('Pope's Revenge')","Spiritual symbols of faith/love cannot be suppressed"],"answer":"He uses the anecdote that despite East German authorities' efforts with paints and chemicals, sunlight on the secular TV tower's glass sphere still forms the sign of the cross—illustrating his claim that totalitarianism cannot suppress human spirit, love, or faith.","rank":102},{"id":"q103","category":"context","confidence":55,"page":"App. A p. 23","question":"In the speech text, Reagan mentions the 'Four Power Agreement of 1971.' What was that?","key_terms":["US, UK, France, USSR","Guaranteed transit & ties between West Germany and West Berlin","Status quo of Berlin"],"answer":"The 1971 Quadripartite Agreement among the US, UK, France, and the USSR confirmed Allied rights in Berlin, stabilized transit access to West Berlin, and permitted maintaining and developing ties between West Berlin and the Federal Republic of Germany.","rank":103},{"id":"q104","category":"traps","confidence":55,"page":"p. 11, App. A p. 18","question":"Reagan uses three German phrases in the speech ('Ich hab noch einen Koffer in Berlin,' 'Es gibt nur ein Berlin,' 'Berliner Herz, Berliner Humor, Berliner Schnauze'). Why keep those in German while cutting the German command at the Gate?","key_terms":["German phrases = warmth, humor, solidarity (ethos/pathos for Berliners)","English command = serious political challenge aimed at US & global audience"],"answer":"The cultural German lines build local warmth, humor, and solidarity with West and East Berliners (ethos/pathos), whereas the NSC/State 1–3 June cut of 'machen Sie dieses Tor auf' kept the climactic political challenge purely in English so it landed with maximum clarity for the American and global audience.","rank":104}]}</script>
+<script>
+(function () {
+  "use strict";
+  var DATA = JSON.parse(document.getElementById("data").textContent);
+  var CATS = DATA.categories;
+  var CAT_BY = {};
+  CATS.forEach(function (c) { CAT_BY[c.id] = c; });
+  var QS = DATA.questions.slice().sort(function (a, b) {
+    return (b.confidence - a.confidence) || (a.rank - b.rank);
+  });
+
+  var KEY = "nohr-prep-v2";
+  function load() {
+    try { var s = window.localStorage.getItem(KEY); return s ? JSON.parse(s) : {}; } catch (e) { return {}; }
+  }
+  function save() {
+    try { window.localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  var saved = load();
+  var state = {
+    cat: typeof saved.cat === "string" ? saved.cat : "all",
+    depth: typeof saved.depth === "number" ? saved.depth : 0,
+    hide: !!saved.hide,
+    known: saved.known && typeof saved.known === "object" ? saved.known : {},
+    theme: saved.theme === "light" || saved.theme === "dark" ? saved.theme : "auto"
+  };
+  if (state.cat !== "all" && !CAT_BY[state.cat]) state.cat = "all";
+  if ([0, 5, 10].indexOf(state.depth) < 0) state.depth = 0;
+  var open = {};
+
+  var $ = function (id) { return document.getElementById(id); };
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function icon(paths, vb, sw) {
+    var s = document.createElementNS(SVGNS, "svg");
+    s.setAttribute("viewBox", vb || "0 0 20 20");
+    s.setAttribute("fill", "none");
+    s.setAttribute("stroke", "currentColor");
+    s.setAttribute("stroke-width", sw || "1.6");
+    s.setAttribute("stroke-linecap", "round");
+    s.setAttribute("stroke-linejoin", "round");
+    s.setAttribute("aria-hidden", "true");
+    paths.forEach(function (d) {
+      var p = document.createElementNS(SVGNS, d.charAt(0) === "c" ? "circle" : "path");
+      if (d.charAt(0) === "c") {
+        var a = d.slice(1).split(",");
+        p.setAttribute("cx", a[0]); p.setAttribute("cy", a[1]); p.setAttribute("r", a[2]);
+      } else p.setAttribute("d", d);
+      s.appendChild(p);
+    });
+    return s;
+  }
+  var CHECK = ["M2.5 6.2 5 8.5l4.5-5"];
+  var ICONS = {
+    auto: ["c10,10,6.5", "M10 3.5v13", "M10 3.5a6.5 6.5 0 0 1 0 13z"],
+    light: ["c10,10,3.2", "M10 2v1.6M10 16.4V18M2 10h1.6M16.4 10H18M4.3 4.3l1.15 1.15M14.55 14.55l1.15 1.15M4.3 15.7l1.15-1.15M14.55 5.45l1.15-1.15"],
+    dark: ["M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z"]
+  };
+
+  /* ── theme ── */
+  function applyTheme() {
+    var r = document.documentElement;
+    if (state.theme === "auto") r.removeAttribute("data-theme");
+    else r.setAttribute("data-theme", state.theme);
+    var b = $("theme");
+    b.textContent = "";
+    var ic = icon(ICONS[state.theme]);
+    if (state.theme === "auto") ic.lastChild.setAttribute("fill", "currentColor");
+    b.appendChild(ic);
+    b.setAttribute("aria-label", "Theme: " + state.theme);
+    b.title = "Theme: " + state.theme;
+  }
+  $("theme").addEventListener("click", function () {
+    state.theme = { auto: "light", light: "dark", dark: "auto" }[state.theme];
+    applyTheme(); save();
+  });
+
+  /* ── header ── */
+  $("title").textContent = DATA.paper.title;
+  $("sub").textContent = "W-Seminar · " + DATA.paper.examiner;
+
+  /* ── tabs ── */
+  var tabs = [{ id: "all", short: "All" }].concat(CATS);
+  var tabEls = {};
+  tabs.forEach(function (c) {
+    var b = el("button", "tab");
+    b.type = "button";
+    b.setAttribute("role", "tab");
+    b.dataset.cat = c.id;
+    b.title = c.name || "All questions";
+    b.appendChild(document.createTextNode(c.short));
+    b.appendChild(el("span", "n"));
+    b.addEventListener("click", function () {
+      if (state.cat === c.id) return;
+      state.cat = c.id; open = {}; save(); render(true);
+    });
+    $("tabs").appendChild(b);
+    tabEls[c.id] = b;
+  });
+
+  /* ── controls ── */
+  Array.prototype.forEach.call($("depth").children, function (b) {
+    b.addEventListener("click", function () {
+      state.depth = +b.dataset.d; save(); render();
+    });
+  });
+  $("hide").addEventListener("click", function () {
+    state.hide = !state.hide; save(); render();
+  });
+
+  function inCat(id) {
+    return QS.filter(function (q) { return id === "all" || q.category === id; });
+  }
+  function splitProbe(p) {
+    var m = /\s*(?:→|->)\s*/.exec(p);
+    if (!m) return [p, ""];
+    return [p.slice(0, m.index), p.slice(m.index + m[0].length)];
+  }
+  function bars(conf) {
+    var n = conf >= 95 ? 4 : conf >= 85 ? 3 : conf >= 72 ? 2 : 1;
+    var s = el("span", "sig");
+    s.title = "Likelihood " + conf + "%";
+    s.setAttribute("aria-label", "Likelihood " + conf + "%");
+    for (var i = 0; i < 4; i++) s.appendChild(el("i", i < n ? "on" : ""));
+    return s;
+  }
+
+  function card(q, i, showCat) {
+    var li = el("li", "card");
+    var pid = "p-" + q.id;
+    if (state.known[q.id]) li.classList.add("known");
+    if (open[q.id]) li.classList.add("open");
+
+    var btn = el("button", "q");
+    btn.type = "button";
+    btn.setAttribute("aria-expanded", open[q.id] ? "true" : "false");
+    btn.setAttribute("aria-controls", pid);
+
+    var idx = el("span", "idx");
+    idx.appendChild(el("span", "num", String(i + 1)));
+    var dd = el("span", "done-dot"); dd.appendChild(icon(CHECK, "0 0 12 12", "2")); idx.appendChild(dd);
+
+    var qt = el("span", "qt");
+    var meta = el("span", "meta");
+    meta.appendChild(bars(q.confidence));
+    if (showCat) meta.appendChild(el("span", "", CAT_BY[q.category] ? CAT_BY[q.category].short : q.category));
+    qt.appendChild(meta);
+    qt.appendChild(el("span", "text", q.question));
+
+    var chev = icon(["M5.5 8l4.5 4.5L14.5 8"]); chev.setAttribute("class", "chev");
+    btn.appendChild(idx); btn.appendChild(qt); btn.appendChild(chev);
+    btn.addEventListener("click", function () {
+      var o = !li.classList.contains("open");
+      li.classList.toggle("open", o);
+      btn.setAttribute("aria-expanded", o ? "true" : "false");
+      if (o) open[q.id] = 1; else delete open[q.id];
+    });
+
+    var panel = el("div", "panel"); panel.id = pid; panel.setAttribute("role", "region");
+    var pin = el("div", "panel-in");
+    var body = el("div", "body");
+    if (q.key_terms && q.key_terms.length) {
+      var ul = el("ul", "terms");
+      q.key_terms.forEach(function (t) { ul.appendChild(el("li", "", t)); });
+      body.appendChild(ul);
+    }
+    body.appendChild(el("p", "ans", q.answer));
+    if (q.probe) {
+      var pr = splitProbe(q.probe);
+      var pb = el("div", "probe");
+      pb.appendChild(el("p", "pq", pr[0]));
+      if (pr[1]) pb.appendChild(el("p", "pa", pr[1]));
+      body.appendChild(pb);
+    }
+    var foot = el("div", "foot");
+    foot.appendChild(el("span", "page", q.page || ""));
+    var kb = el("button", "know");
+    kb.type = "button";
+    kb.setAttribute("aria-pressed", state.known[q.id] ? "true" : "false");
+    kb.appendChild(icon(CHECK, "0 0 12 12", "1.8"));
+    kb.appendChild(document.createTextNode("Known"));
+    kb.addEventListener("click", function () {
+      var k = !state.known[q.id];
+      if (k) state.known[q.id] = 1; else delete state.known[q.id];
+      kb.setAttribute("aria-pressed", k ? "true" : "false");
+      li.classList.toggle("known", k);
+      save();
+      if (k && state.hide) {
+        delete open[q.id];
+        setTimeout(render, 260);
+      } else updateCounts();
+    });
+    foot.appendChild(kb);
+
+    pin.appendChild(body); pin.appendChild(foot);
+    panel.appendChild(pin);
+    li.appendChild(btn); li.appendChild(panel);
+    return li;
+  }
+
+  function updateCounts() {
+    tabs.forEach(function (c) {
+      var all = inCat(c.id);
+      var k = all.filter(function (q) { return state.known[q.id]; }).length;
+      var b = tabEls[c.id];
+      b.querySelector(".n").textContent = all.length;
+      b.classList.toggle("full", k === all.length && all.length > 0);
+      b.setAttribute("aria-selected", state.cat === c.id ? "true" : "false");
+    });
+    var scope = inCat(state.cat);
+    if (state.depth) scope = scope.slice(0, state.depth);
+    var kn = scope.filter(function (q) { return state.known[q.id]; }).length;
+    $("count").textContent = kn + "/" + scope.length;
+    $("prog").style.width = (scope.length ? (kn / scope.length) * 100 : 0) + "%";
+  }
+
+  function render(fromTab) {
+    Array.prototype.forEach.call($("depth").children, function (b) {
+      b.setAttribute("aria-pressed", +b.dataset.d === state.depth ? "true" : "false");
+    });
+    $("hide").setAttribute("aria-pressed", state.hide ? "true" : "false");
+
+    var scope = inCat(state.cat);
+    if (state.depth) scope = scope.slice(0, state.depth);
+    var shown = state.hide ? scope.filter(function (q) { return !state.known[q.id]; }) : scope;
+
+    var list = $("list");
+    list.textContent = "";
+    var showCat = state.cat === "all";
+    shown.forEach(function (q) {
+      list.appendChild(card(q, scope.indexOf(q), showCat));
+    });
+    if (!shown.length) {
+      var e = el("li", "empty", "All known.");
+      var b = el("button", "", "Show them");
+      b.type = "button";
+      b.addEventListener("click", function () { state.hide = false; save(); render(); });
+      e.appendChild(b);
+      list.appendChild(e);
+    }
+    updateCounts();
+
+    if (fromTab) {
+      var t = tabEls[state.cat];
+      try { t.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); } catch (err) {}
+      var bar = document.querySelector(".bar");
+      var top = bar.getBoundingClientRect().top + window.pageYOffset;
+      if (window.pageYOffset > top) window.scrollTo(0, top);
+    }
+  }
+
+  applyTheme();
+  render();
+  try { tabEls[state.cat].scrollIntoView({ block: "nearest", inline: "center" }); window.scrollTo(0, 0); } catch (err) {}
+})();
+</script>
+</body>
+</html>
